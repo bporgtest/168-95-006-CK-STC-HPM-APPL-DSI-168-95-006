@@ -1,0 +1,112 @@
+Notes on Accuray HandControl Firmware Versions
+==============================================
+
+
+Date:  12/11/06
+
+These notes outline the changes made to the HC pendant
+software.
+
+PCB Assy:   168-96-033
+SW PN:      168-95-006   S/W, Pendant
+
+
+
+Version 1.04  01/09/08
+----------------------
+Accuray Hand Console , 1.04 - 21:22:22 Jan 09 2008
+APP Cksum: 8CAFh  OK
+
+1) Supports either type of double switch used for slow or fast jogging in
+   X+, X-, Y+, Y-, Z+, Z-, Head-Up, Head-Dn, Roll-Rt or Roll-Lf directions.
+
+
+Version 1.03  12/11/06
+----------------------
+Accuray Hand Console , 1.03 - 20:16:49 Dec 11 2006
+APP Cksum: 99CDh  OK
+
+1)  Option to return Default Config with CAN ACT 
+Now the CAN ACT cmd 0x82 can optionally return the default
+config data as well as the current config array data.
+
+byte 1:   0 = current value, 1 = default value
+
+
+2)  Added LCHEX to MK.BAT
+Now the checksum is automatically added to the HEX file 
+using lchex.exe.   Note that Bootrom version 1.02 is needed
+to allow this to automatically be loaded.  Note: V1.01 
+of bootrom did not include checksums at all.
+
+
+3)  Automatic CONFIG update
+Now during init, if the config version is different than
+the default value, the entire CONFIG will be loaded with
+defaults (except SERNO).
+
+A new config value controls this:
+/* CFG_VERS             62   */      1,     /* CFG Default Version # */
+
+The idea is that when new code versions are loaded which
+have a different CFG_VERS value, then the CONFIG array
+will be automatically updated on the first wakeup after
+loading the new code.   Remember to manually restore any values
+which need to be set other than default.
+
+
+
+Version 1.02  9/07/04
+----------------------
+Updated:	9/07/04	AGA
+Version date:  PDC Accuray Hand Console, 1.02 - 9/07/04 (17:??:?? Sep 07 2004)
+Cksum:  ????h
+
+1.  Keeps VDD Monitoring activated when the SW-Reset is executed.
+
+
+
+
+Version 1.01  6/02/04
+---------------------
+Version Date: Accuray Hand Console, 1.01 - 15:43:35 Jun 02 2004
+Checksum:   BF01h
+Load File:  HC_V101.HEX
+
+Changes:
+
+1)  Swap Ant/Post buttons
+
+The Z up/down buttons have been swapped to support pendants with new graphics.
+Now SW4 is Z+ and SW1 is Z-.
+
+
+
+Version 1.00  4/06/04
+---------------------
+Version Date: Accuray Hand Console, 1.00 - 14:22:27 Apr 07 2004
+Checksum:   BEA9h
+Load File:  HC_V100.HEX
+
+
+This is the original version for the production pendant, from the 
+prototype code version 1.03 with these changes:
+
+1)  New Button Assignments
+
+For the new pendant, all buttons have been reassigned as follows:
+   Switch  Signal       Old        New
+   SW1     SW9/SW10     X-         Z+
+   SW2     SW17/SW18    Z+         X+
+   SW3     SW1/SW2      HD-DN(+)   R-RT(+)
+   SW4     SW11/SW12    X+         Z-
+   SW5     SW19/SW20    Z-         X-
+   SW6     SW3/SW4      HD-UP(+)   R-LF(-)
+   SW7     SW13/SW14    Y-         Y+
+   SW8     SW5/SW6      R-LF(-)    HD-DN(-)
+   SW9     SW21         HOME       TREAT
+   SW10    SW15/SW16    Y+         Y-
+   SW11    SW7/SW8      R-RT(+)    HD-UP(+)
+   SW12    SW22         TREAT      HOME
+
+//

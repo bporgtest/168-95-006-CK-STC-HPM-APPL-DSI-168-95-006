@@ -1,0 +1,85 @@
+NAme     CPU debug
+NUmber   ""
+ANswback On 
+APrefix  ATS0=1|
+ATten    Ins     
+BReak    End     
+DEbug    Off  
+DPrefix  ATV0X4|~ATDT
+DSuffix  |
+EMulate  TVI 920  
+EPath    ""
+FIlter   -------++++-++------------------
+POrt     1
+PWord    ""
+RDials   10 
+SWitch   Home    
+TImer    On 
+TUrnarnd Enter   
+VIdeo    EGA/Mono
+ACcept   Everything
+CWait    None      
+DNames   200
+INfilter Off
+LFauto   Off
+LWait    Echo      
+MOde     Call  
+BKsize   1  
+BLankex  Off
+CApture  Off
+COmmand  ETX (^C)
+DAta     8
+DUplex   Full
+FLow     ^S/^Q
+HAndshak Off
+LBreak   200
+OUtfiltr On
+PArity   None
+PMode    2 (DOS)
+PRinter  Off
+SPeed    19200 
+STop     2
+TAbex    Off
+UConly   Off
+FK 1 L
+FK 2 @se sn.hex|
+FK 3 @run make sn.hex|
+FK 4 @do unlock|
+FK 5 ""
+FK 6 ""
+FK 7 @TYpe|
+FK 8 @CApture <24|
+FK 9 @SNap|
+FK 10 @SNap 24|
+FK S1 ""
+FK S2 ""
+FK S3 ""
+FK S4 ""
+FK S5 ""
+FK S6 ""
+FK S7 ""
+FK S8 ""
+FK S9 ""
+FK S10 ""
+FK C1 ""
+FK C2 ""
+FK C3 ""
+FK C4 ""
+FK C5 ""
+FK C6 ""
+FK C7 ""
+FK C8 ""
+FK C9 ""
+FK C10 ""
+FK A1 ""
+FK A2 ""
+FK A3 ""
+FK A4 ""
+FK A5 ""
+FK A6 ""
+FK A7 ""
+FK A8 ""
+FK A9 ""
+FK A10 ""
+GO Local
+
